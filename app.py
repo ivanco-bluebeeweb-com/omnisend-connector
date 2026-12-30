@@ -25,3 +25,10 @@ async def health_check(ctx) -> dict:
         "healthy": True,
         "detail": f"{count} Omnisend connection(s) configured." if count else "Not connected yet."
     }
+
+# Declared secrets (SDK 6.21.0 manifest parity)
+ext.secret(
+    name='omnisend_connector_connections',
+    description='Stored encrypted connections and credentials for omnisend-connector',
+    required=False,
+)
